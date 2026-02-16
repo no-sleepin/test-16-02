@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihláška do dračí soutěže</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pozadi">
+    <nav>
+        <a href="index.html" id="back-link">Zpět na informace</a>
+        <button type="button" id="cs-btn" onclick="switchLanguage('cs')">Čeština</button>
+        <button type="button" id="en-btn" onclick="switchLanguage('en')">English</button>
+    </nav>
+
+    <form action="https://formsubmit.co/jschiebert@spskt.cz" method="POST" enctype="multipart/form-data" class="formular">
+        <h2 id="title">Přihláška do dračí soutěže</h2>
+
+        <!-- Základní informace -->
+        <label id="label-name">
+            Jméno draka:
+            <input type="text" name="jmeno" required>
+        </label>
+
+        <label id="label-gender">
+            Pohlaví:
+            <input type="radio" name="pohlavi" value="samec" required> <span id="male">Samec</span>
+            <input type="radio" name="pohlavi" value="samice"> <span id="female">Samice</span>
+        </label>
+
+        <label id="label-birth">
+            Datum narození:
+            <input type="date" name="narozeni" required max="2015-11-10">
+        </label>
+
+        <label id="label-color">
+            Barva šupin:
+            <input type="color" name="barva" style="width: 40px; height: 40px;">
+        </label>
+
+        <!-- Schopnosti draka -->
+        <label id="label-victims">
+            Počet sežraných osob:
+            <input type="number" name="obeti" min="0" max="1000">
+        </label>
+
+        <label for="ohen-range" id="label-breath">Délka ohnivého dechu (0-100 m):</label>
+        <input type="range" id="ohen-range" name="oheň" min="0" max="100" value="0" 
+               oninput="document.getElementById('ohen-output').value = this.value">
+        <output id="ohen-output">0</output>
+
+        <label>
+            <input type="checkbox" name="certifikat"><span id="cert"> Certifikát nehořlavosti</span>
+        </label>
+
+        <!-- Kód a obrázek -->
+        <label id="label-code">
+            Letový kód draka:
+            <input type="text" name="kod" pattern="[A-Z]{2}-[0-9]{1,7}[A-Z]" 
+                   placeholder="Např. CZ-48P" required 
+                   title="Zadejte kód ve formátu: dvě velká písmena, pomlčka, 1 až 7 číslic, jedno velké písmeno (např. CZ-48P)">
+            <small id="code-help">Zadejte kód ve formátu: dvě velká písmena, pomlčka, 1 až 7 číslic, jedno velké písmeno (např. CZ-48P)</small>
+        </label>
+
+        <label id="label-image">
+            Obrázek draka:
+            <input type="file" name="obrazek" accept="image/*">
+        </label>
+
+        <!-- Disciplíny -->
+        <label id="label-disciplines">
+            Disciplíny:
+            <select name="discipliny" multiple size="3">
+                <option>Plivání ohně na cíl</option>
+                <option>Nejhlasitější řev</option>
+                <option>Let mezi sopkami</option>
+            </select>
+            <small>Pro výběr více disciplín podržte Ctrl (Windows) nebo Cmd (Mac).</small>
+        </label>
+
+        <!-- Účet -->
+        <fieldset class="ucet">
+            <legend>Účet</legend>
+            <label>
+                Email:
+                <input type="email" name="email" placeholder="ohnivy@drak.cz" required>
+            </label>
+            <label>
+                Heslo:
+                <input type="password" name="heslo" required>
+            </label>
+        </fieldset>
+
+        <!-- Tlačítka -->
+        <div class="button-group">
+            <button type="submit" id="submit" class="submit-btn">Odeslat přihlášku</button>
+            <button type="reset" id="reset" class="reset-btn">Resetovat formulář</button>
+        </div>
+    </form>
+    <!-- auto pohybující se tlačítko -->
+<button id="runner">🚗</button>
+
+<!-- ozubené kolo -->
+<div id="gear">⚙️</div>
+<script src="script.js"></script>
+</body>
+</html>

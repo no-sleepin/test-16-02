@@ -1,0 +1,131 @@
+
+.pozadi {
+        background:url(https://c.wallhere.com/photos/ba/d6/1920x1004_px_absract_desktop_images_Abstract_3D_Art_Abstract_3D_Vectors_Abstract_Art_Wallpaper_HD_abstract_illustration_art_images_cool_pictures-801977.jpg!d) center/cover no-repeat fixed;
+        font-family:Arial, sans-serif;
+}
+
+nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+nav a,
+nav button { 
+        color:rgb(228, 65, 65);
+        font-weight:bold;
+        display:inline-block;
+        margin:10px;
+        text-align: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+nav button:hover {
+        text-decoration: underline;
+    }
+
+.info { 
+        background:rgba(0,0,0,0.6);
+        color:white;
+        padding:20px;
+        margin:50px;
+        border-radius:10px;
+    }
+.formular {
+        width:600px;
+        margin:50px auto;
+        background:lightblue;
+        border:2px solid black;
+        padding:20px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        border-radius:10px;
+    }
+.formular label {
+        display:flex;
+        flex-direction:column;
+        font-weight:bold;
+    }
+fieldset.ucet {
+        border:2px solid black;
+        background:#d0eaff;
+        padding:10px;
+    }
+
+.button-group {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+.button-group button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: 2px solid black;
+        border-radius: 5px;
+        background-color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+/* ------------------ ANIMACE ------------------ */
+
+/* 3️⃣ Submit tlačítko */
+#submit,
+.submit-btn {
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#submit:hover,
+.submit-btn:hover {
+    transform: scale(1.2) rotate(2deg);
+    background-color: rgb(111,22,33);
+    color: white;
+}
+
+/* 4️⃣ Reset tlačítko */
+.reset-btn {
+    transition: transform 0.1s, filter 0.2s;
+}
+
+/* 5️⃣ Pojízdné tlačítko */
+#runner {
+    position: fixed;
+    bottom: 20px;
+    left: -60px;
+    font-size: 26px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* 7️⃣ Ozubené kolo kolem formuláře */
+.formular {
+    position: relative;
+}
+
+#gear {
+    position: absolute;
+    font-size: 30px;
+    animation: moveGear 8s linear infinite,
+               rotateGear 2s linear infinite;
+}
+
+/* pohyb po rozích */
+@keyframes moveGear {
+    0%   { top: -20px; left: -20px; }
+    25%  { top: -20px; left: 100%; }
+    50%  { top: 100%; left: 100%; }
+    75%  { top: 100%; left: -20px; }
+    100% { top: -20px; left: -20px; }
+}
+
+@keyframes rotateGear {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
